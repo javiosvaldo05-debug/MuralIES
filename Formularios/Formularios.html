@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capturar datos del mural</title>
+    <script>window.location.replace("../Admin/Admin.html");</script>
+
+    <link rel="stylesheet" href="../assets/theme.css">
+    <link rel="stylesheet" href="Formularios.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../Login/Login.html"><span class="brand-mark">M</span><span>Mural</span></a>
+        <div class="topbar-actions">
+            <span id="userEmail" class="user-chip"></span>
+            <a id="btnVerMural" class="btn btn-outline" href="../Mural/Mural.html">Ver mural</a>
+            <button type="button" id="btnLogout" class="btn btn-ghost">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+            <p class="sidebar-title">Módulos</p>
+            <nav class="module-nav">
+                <button type="button" class="module-link is-active" data-target="cumpleanos"><span class="module-index">01</span>Cumpleaños</button>
+                <button type="button" class="module-link" data-target="efemerides"><span class="module-index">02</span>Efemérides</button>
+                <button type="button" class="module-link" data-target="eventos"><span class="module-index">03</span>Eventos</button>
+                <button type="button" class="module-link" data-target="avisos"><span class="module-index">04</span>Avisos</button>
+                <button type="button" class="module-link" data-target="vip"><span class="module-index">05</span>MVP del mes</button>
+                <button type="button" class="module-link" data-target="mensajes"><span class="module-index">06</span>Mensaje del día</button>
+                <button type="button" class="module-link" data-target="reuniones"><span class="module-index">07</span>Reuniones</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+
+            <section class="panel" id="panel-cumpleanos">
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 01</p>
+                        <h2>Cumpleaños</h2>
+                        <p class="muted">Registra el nombre de la persona y su fecha de nacimiento.</p>
+                    </div>
+                    <span class="badge" data-count="cumpleanos">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="cumpleanos">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="cumpleNombre">Nombre de la persona</label>
+                            <input type="text" id="cumpleNombre" name="nombre" class="input" placeholder="Ej. María Pérez" required>
+                        </div>
+                        <div class="field">
+                            <label for="cumpleFecha">Fecha de nacimiento</label>
+                            <input type="date" id="cumpleFecha" name="fecha" class="input" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar cumpleaños</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="cumpleanos"></div>
+            </section>
+
+            <section class="panel" id="panel-efemerides" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 02</p>
+                        <h2>Efemérides</h2>
+                        <p class="muted">Registra un título, la fecha y una descripción.</p>
+                    </div>
+                    <span class="badge" data-count="efemerides">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="efemerides">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="efeTitulo">Título</label>
+                            <input type="text" id="efeTitulo" name="titulo" class="input" placeholder="Ej. Aniversario de la fundación" required>
+                        </div>
+                        <div class="field">
+                            <label for="efeFecha">Fecha</label>
+                            <input type="date" id="efeFecha" name="fecha" class="input" required>
+                        </div>
+                        <div class="field full">
+                            <label for="efeDescripcion">Descripción</label>
+                            <textarea id="efeDescripcion" name="descripcion" class="textarea" placeholder="Cuéntanos los detalles de la efeméride" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar efeméride</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="efemerides"></div>
+            </section>
+
+            <section class="panel" id="panel-eventos" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 03</p>
+                        <h2>Eventos importantes</h2>
+                        <p class="muted">Registra título, fecha, hora y descripción.</p>
+                    </div>
+                    <span class="badge" data-count="eventos">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="eventos">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="evenTitulo">Título</label>
+                            <input type="text" id="evenTitulo" name="titulo" class="input" placeholder="Ej. Asamblea general" required>
+                        </div>
+                        <div class="field">
+                            <label for="evenFecha">Fecha</label>
+                            <input type="date" id="evenFecha" name="fecha" class="input" required>
+                        </div>
+                        <div class="field">
+                            <label for="evenHora">Hora</label>
+                            <input type="time" id="evenHora" name="hora" class="input" required>
+                        </div>
+                        <div class="field full">
+                            <label for="evenDescripcion">Descripción</label>
+                            <textarea id="evenDescripcion" name="descripcion" class="textarea" placeholder="Detalles del evento" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar evento</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="eventos"></div>
+            </section>
+
+            <section class="panel" id="panel-avisos" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 04</p>
+                        <h2>Avisos</h2>
+                        <p class="muted">Publica comunicados con su vigencia y prioridad.</p>
+                    </div>
+                    <span class="badge" data-count="avisos">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="avisos">
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="avisComunicado">Comunicado</label>
+                            <textarea id="avisComunicado" name="comunicado" class="textarea" placeholder="Escribe el aviso para el equipo" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="avisDesde">Vigencia desde</label>
+                            <input type="date" id="avisDesde" name="vigenciaDesde" class="input" required>
+                        </div>
+                        <div class="field">
+                            <label for="avisHasta">Vigencia hasta</label>
+                            <input type="date" id="avisHasta" name="vigenciaHasta" class="input" required>
+                        </div>
+                        <div class="field">
+                            <label for="avisPrioridad">Prioridad</label>
+                            <select id="avisPrioridad" name="prioridad" class="select" required>
+                                <option value="Alta">Alta</option>
+                                <option value="Media" selected>Media</option>
+                                <option value="Baja">Baja</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar aviso</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="avisos"></div>
+            </section>
+
+            <section class="panel" id="panel-vip" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 05</p>
+                        <h2>MVP del mes</h2>
+                        <p class="muted">Destaca a una persona con fotografía y descripción.</p>
+                    </div>
+                    <span class="badge" data-count="vip">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="vip">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="vipPersona">Persona destacada</label>
+                            <input type="text" id="vipPersona" name="persona" class="input" placeholder="Ej. Ana Rodríguez" required>
+                        </div>
+                        <div class="field">
+                            <label for="vipMes">Mes</label>
+                            <input type="month" id="vipMes" name="mes" class="input" required>
+                        </div>
+                        <div class="field full">
+                            <label for="vipFotoFile">Fotografía</label>
+                            <input type="file" id="vipFotoFile" accept="image/*" class="input">
+                            <input type="hidden" id="vipFoto" name="foto" value="">
+                            <img id="vipPreview" class="vip-preview" alt="Vista previa de la fotografía" hidden>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar MVP</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="vip"></div>
+            </section>
+
+            <section class="panel" id="panel-mensajes" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 06</p>
+                        <h2>Mensaje del día</h2>
+                        <p class="muted">Los 365 mensajes ya vienen listos. Edita solo los que quieras personalizar.</p>
+                    </div>
+                    <span id="mensajeProgreso" class="badge">365 mensajes listos</span>
+                </div>
+
+                <div class="day-picker">
+                    <div class="day-picker-head">
+                        <strong>Elige un día del año</strong>
+                        <span class="muted">El punto verde indica que fue personalizado.</span>
+                    </div>
+                    <div id="diaGrid" class="day-grid"></div>
+                </div>
+
+                <form class="record-form" data-form="mensajes">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="menFecha">Fecha</label>
+                            <input type="date" id="menFecha" name="fecha" class="input" min="2025-01-01" max="2025-12-31" required>
+                        </div>
+                        <div class="field full">
+                            <label for="menMensaje">Mensaje</label>
+                            <textarea id="menMensaje" name="mensaje" class="textarea" placeholder="Escribe el mensaje para este día" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar mensaje</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="mensajes"></div>
+            </section>
+
+            <section class="panel" id="panel-reuniones" hidden>
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Módulo 07</p>
+                        <h2>Reuniones</h2>
+                        <p class="muted">Agenda reuniones que también aparecerán en el calendario.</p>
+                    </div>
+                    <span class="badge" data-count="reuniones">0 registros</span>
+                </div>
+
+                <form class="record-form" data-form="reuniones">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="reuTitulo">Título</label>
+                            <input type="text" id="reuTitulo" name="titulo" class="input" placeholder="Ej. Reunión de seguimiento" required>
+                        </div>
+                        <div class="field">
+                            <label for="reuFecha">Fecha</label>
+                            <input type="date" id="reuFecha" name="fecha" class="input" required>
+                        </div>
+                        <div class="field">
+                            <label for="reuHora">Hora</label>
+                            <input type="time" id="reuHora" name="hora" class="input" required>
+                        </div>
+                        <div class="field full">
+                            <label for="reuDescripcion">Descripción</label>
+                            <textarea id="reuDescripcion" name="descripcion" class="textarea" placeholder="Detalles de la reunión" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar reunión</button>
+                        <button type="reset" class="btn btn-ghost">Limpiar</button>
+                    </div>
+                </form>
+
+                <div class="records" data-list="reuniones"></div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../assets/config.js"></script>
+    <script src="../assets/store.js"></script>
+    <script src="Formularios.js"></script>
+
+</body>
+</html>

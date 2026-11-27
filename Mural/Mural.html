@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural</title>
+
+    <link rel="stylesheet" href="../assets/theme.css?v=20261126g">
+    <link rel="stylesheet" href="../assets/calendar.css?v=20261126g">
+    <link rel="stylesheet" href="Mural.css?v=20261126s">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="../Admin/Admin.html"><span class="brand-mark">M</span><span>Mural</span></a>
+        <div class="topbar-actions">
+            <span id="userEmail" class="user-chip"></span>
+            <a id="btnEditar" class="btn btn-outline" href="../Admin/Admin.html">Editar datos</a>
+            <button type="button" id="btnLogout" class="btn btn-ghost">Cerrar sesión</button>
+            <a id="btnLoginMural" class="btn btn-primary" href="../Admin/Admin.html" hidden>Iniciar sesión</a>
+        </div>
+    </header>
+
+    <main class="mural-shell">
+
+        <section class="hero">
+            <div id="heroLogo" class="hero-logo">
+                <img id="heroImage" alt="Logo de Informatica Electoral" hidden>
+                <span id="heroLogoText" class="hero-logo-text">Imagen</span>
+            </div>
+            <div class="hero-text">
+                <h1>Informática Electoral</h1>
+                <p id="fechaHora" class="hero-date"></p>
+            </div>
+        </section>
+
+        <section class="feature-grid">
+            <article class="feature-card avisos-card">
+                <div class="board-head"><h2>Avisos</h2><span id="count-avisos" class="badge">0</span></div>
+                <div class="mini-list avisos-list" data-mural-list="avisos"></div>
+            </article>
+        </section>
+
+        <section class="board-grid">
+            <article class="board-card cumpleanos-card">
+                <div class="board-head"><h2>Cumpleaños</h2><span id="count-cumpleanos" class="badge">0</span></div>
+                <div class="mini-list" data-mural-list="cumpleanos"></div>
+            </article>
+
+            <article class="board-card efemerides-card">
+                <div class="board-head"><h2>Efemérides</h2><span id="count-efemerides" class="badge">0</span></div>
+                <div class="mini-list" data-mural-list="efemerides"></div>
+            </article>
+
+            <article class="board-card eventos-card">
+                <div class="board-head"><h2>Eventos importantes</h2><span id="count-eventos" class="badge">0</span></div>
+                <div class="mini-list" data-mural-list="eventos"></div>
+            </article>
+
+            <article class="board-card vip-card">
+                <div class="board-head"><h2>MVP del mes</h2></div>
+                <div class="vip-content">
+                    <img id="vipImagen" class="vip-image" alt="Fotografía de la persona destacada" hidden>
+                    <div>
+                        <h3 id="vipNombre">Sin persona destacada</h3>
+                        <p id="vipMes" class="muted">Captura un MVP del mes para verlo aquí.</p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="calendar-section">
+            <div id="calendarioMural" class="calendar-mount"></div>
+
+            <article class="feature-card message-card">
+                <p class="eyebrow">Mensaje del día</p>
+                <blockquote id="mensajeDia">Aún no hay un mensaje registrado para hoy.</blockquote>
+                <p id="mensajeFecha" class="feature-foot muted"></p>
+            </article>
+        </section>
+
+    </main>
+
+    <script src="../assets/config.js?v=20261126f"></script>
+    <script src="../assets/store.js?v=20261126f"></script>
+    <script src="../assets/calendar.js?v=20261126f"></script>
+    <script src="Mural.js?v=20261126q"></script>
+
+</body>
+</html>

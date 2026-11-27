@@ -1,0 +1,339 @@
+.app-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.sidebar-title {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.module-nav {
+    display: grid;
+    gap: 4px;
+}
+
+.module-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.module-link:hover {
+    background: #f5f6ff;
+    color: var(--primary);
+}
+
+.module-link.is-active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.2);
+}
+
+.module-index {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.module-link.is-active .module-index {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.content {
+    min-width: 0;
+}
+
+.panel {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-head h2 {
+    margin-bottom: 6px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+
+.panel-head p:last-child {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.record-form {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fbfcff;
+}
+
+.records {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.record {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.record-main {
+    min-width: 0;
+}
+
+.record-title {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.record-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.record-meta span:not(:last-child)::after {
+    margin-left: 8px;
+    content: "·";
+}
+
+.record-description {
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.record-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.icon-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.icon-btn.is-danger:hover {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.record-image {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.vip-preview {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.day-picker {
+    margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fbfcff;
+}
+
+.day-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.day-picker-head .muted {
+    font-size: 12px;
+}
+
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 6px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.day-month {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.day-chip {
+    position: relative;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.day-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.day-chip.is-saved {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.day-chip.is-default {
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.day-chip.is-active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    color: var(--primary);
+}
+
+.day-chip.is-saved::after {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    content: "";
+}
+
+@media (max-width: 980px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .module-nav {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .module-link {
+        width: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .panel {
+        padding: 22px;
+    }
+
+    .panel-head,
+    .record,
+    .day-picker-head {
+        flex-direction: column;
+    }
+
+    .record-actions {
+        width: 100%;
+    }
+}

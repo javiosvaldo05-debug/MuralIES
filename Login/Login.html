@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar mural</title>
+    <script>window.location.replace("../Admin/Admin.html");</script>
+
+    <link rel="stylesheet" href="../assets/theme.css">
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body class="login-page">
+
+    <main class="login-card">
+        <div class="brand-mark login-mark">M</div>
+        <p class="eyebrow">Acceso al mural</p>
+        <h1>Hola, administrador</h1>
+        <p class="muted">Ingresa con la cuenta configurada para capturar datos o abre el mural.</p>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" class="input" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <div class="password-field">
+                    <input type="password" id="password" class="input" autocomplete="current-password" required>
+                    <button type="button" id="toggle_password" class="password-toggle" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+                        <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 3l18 18"/>
+                            <path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.2 6.2A17 17 0 0 0 2 12s3.5 7 10 7a10.9 10.9 0 0 0 4.1-.8"/>
+                            <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p id="loginError" class="form-error" role="alert" hidden></p>
+
+            <div class="login-actions">
+                <button type="submit" id="btnIniciar" class="btn btn-primary">Iniciar sesión</button>
+                <button type="button" id="btnMural" class="btn btn-outline">Mostrar mural</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="../assets/config.js"></script>
+    <script src="../assets/store.js"></script>
+    <script src="Login.js"></script>
+
+</body>
+</html>
