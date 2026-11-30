@@ -397,8 +397,11 @@
 
         if (value.indexOf(prefix) !== 0) return null;
 
+        const match = value.slice(prefix.length).match(/^\{[^}]*\}/);
+        if (!match) return null;
+
         try {
-            return JSON.parse(value.slice(prefix.length));
+            return JSON.parse(match[0]);
         } catch (error) {
             return null;
         }
@@ -678,6 +681,23 @@
         return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
     }
 
+    function mesMvpNumero(value) {
+        const text = String(value || "");
+        const match = text.match(/^\d{4}-(\d{1,2})/);
+        const numero = Number(match ? match[1] : text);
+        return numero >= 1 && numero <= 12 ? numero : 0;
+    }
+
+    function normalizeMes(value) {
+        const text = String(value || "");
+        if (/^\d{4}-\d{1,2}/.test(text)) {
+            const parts = text.split("-");
+            return parts[0] + "-" + pad(parts[1]);
+        }
+        const numero = mesMvpNumero(text);
+        return numero ? new Date().getFullYear() + "-" + pad(numero) : "";
+    }
+
     function diaDeFecha(fecha) {
         const parts = String(fecha || "").split("-");
         if (parts.length !== 3) return 0;
@@ -747,7 +767,7 @@
     function normalizeColaborador(item) {
         const foto = firstDefined(item.url_imagen, item.foto, item.fotografia, item.foto_url, item.url_foto);
         const fotoUrl = typeof foto === "string" ? foto : firstDefined(foto && foto.url, item.imagen);
-        const mes = String(firstDefined(item.mes, item.mes_vip, item.mvp_mes) || "").slice(0, 7);
+        const mes = normalizeMes(firstDefined(item.mes, item.mes_vip, item.mvp_mes, item.mes_mvp));
 
         return {
             id: firstDefined(item.id, item.uuid) || createId(),
@@ -769,7 +789,7 @@
     }
 
     function decodeMvpDescripcion(text) {
-        const match = String(text || "").match(/^\[mvp:([^\]]*)\]\s?(.*)$/);
+        const match = String(text || "").match(/\[mvp:([^\]]*)\]\s?(.*)$/);
         if (!match) return { mes: "", colaboradorId: "", foto: "", descripcion: String(text || "") };
 
         const parts = match[1].split("|");
@@ -783,10 +803,13 @@
 
     function apiPayload(module, record) {
         if (module === "vip") {
+            const cumpleTag = record.fechaNacimiento
+                ? tag("cumpleanos", { fecha: normalizeFecha(record.fechaNacimiento) })
+                : "";
             return {
                 nombre: record.persona,
                 fecha_nacimiento: normalizeFecha(firstDefined(record.fechaNacimiento, record.fecha_nacimiento)) || "1990-01-01",
-                descripcion: encodeMvpDescripcion(record.mes, record.descripcion || "MVP del mes", record.colaboradorId, record.foto)
+                descripcion: cumpleTag + encodeMvpDescripcion(record.mes, record.descripcion || "MVP del mes", record.colaboradorId, record.foto)
             };
         }
 
@@ -833,31 +856,35 @@
 
     function decodeColaborador(item) {
         const record = normalizeColaborador(item);
-        const cumple = untag(record.descripcion, "cumpleanos");
+        const text = String(record.descripcion || "");
+        const entries = [];
+        const cumple = untag(text, "cumpleanos");
 
         if (cumple) {
-            return {
+            entries.push({
                 module: "cumpleanos",
                 record: { id: record.id, nombre: record.persona, fecha: cumple.fecha || record.fechaNacimiento }
-            };
+            });
         }
 
-        const mvp = decodeMvpDescripcion(record.descripcion);
-        const hasMvpMarker = /^\[mvp:/.test(String(record.descripcion || ""));
+        const mvp = decodeMvpDescripcion(text);
+        const hasMvpMarker = /\[mvp:/.test(text);
 
-        if (!record.mvp && !hasMvpMarker) return null;
+        if (record.mvp || record.mes || hasMvpMarker) {
+            entries.push({
+                module: "vip",
+                record: {
+                    id: record.id,
+                    persona: record.persona,
+                    colaboradorId: record.colaboradorId || mvp.colaboradorId || record.id,
+                    mes: record.mes || mvp.mes,
+                    foto: record.foto || mvp.foto,
+                    descripcion: hasMvpMarker ? mvp.descripcion : ""
+                }
+            });
+        }
 
-        return {
-            module: "vip",
-            record: {
-                id: record.id,
-                persona: record.persona,
-                colaboradorId: record.colaboradorId || mvp.colaboradorId,
-                mes: record.mes || mvp.mes,
-                foto: record.foto || mvp.foto,
-                descripcion: mvp.descripcion
-            }
-        };
+        return entries;
     }
 
     function dataUrlToBlob(dataUrl) {
@@ -948,8 +975,14 @@
                 const incoming = emptyData();
 
                 if (key === "colaboradores") {
-                    unwrapList(payload).map(decodeColaborador).filter(Boolean).forEach(function (entry) {
-                        incoming[entry.module].push(entry.record);
+                    const seen = { vip: {}, cumpleanos: {} };
+                    unwrapList(payload).forEach(function (item) {
+                        decodeColaborador(item).forEach(function (entry) {
+                            const id = String(entry.record.id);
+                            if (seen[entry.module][id]) return;
+                            seen[entry.module][id] = true;
+                            incoming[entry.module].push(entry.record);
+                        });
                     });
                 } else if (key === "eventos") {
                     incoming.eventos = unwrapList(payload).map(normalizeEvento);
@@ -997,12 +1030,30 @@
 
         if (isRemote(module)) {
             const key = remoteKey(module);
-            const existingId = index >= 0 && !isLocalId(copy.id) ? copy.id : null;
+            let existingId = index >= 0 && !isLocalId(copy.id) ? copy.id : null;
+
+            if (module === "vip" && !existingId && !isLocalId(copy.id)) {
+                const known = data.cumpleanos.some(function (item) {
+                    return String(item.id) === String(copy.id);
+                });
+                if (known) existingId = copy.id;
+            }
+
             let response = null;
 
             try {
+                if (module === "vip" && copy.foto && String(copy.foto).indexOf("data:") === 0) {
+                    const uploaded = extractRecord(await uploadFoto(copy.id, copy.foto));
+                    const uploadedUrl = firstDefined(uploaded && uploaded.url_imagen, uploaded && uploaded.foto, uploaded && uploaded.url_foto);
+
+                    if (uploadedUrl) {
+                        copy.foto = assetUrl(uploadedUrl);
+                        writeLocal(email, data);
+                    }
+                }
+
                 if (existingId) {
-                    response = await request(endpoint(ITEM_KEYS[key] || key, existingId), {
+                    await request(endpoint(ITEM_KEYS[key] || key, existingId), {
                         method: "PUT",
                         body: JSON.stringify(apiPayload(module, copy))
                     });
@@ -1025,23 +1076,9 @@
                 }
 
                 if (module === "vip") {
-                    if (copy.foto && String(copy.foto).indexOf("data:") === 0) {
-                        const uploaded = extractRecord(await uploadFoto(copy.id, copy.foto));
-                        const uploadedUrl = firstDefined(uploaded && uploaded.url_imagen, uploaded && uploaded.foto, uploaded && uploaded.url_foto);
-
-                        if (uploadedUrl) {
-                            copy.foto = assetUrl(uploadedUrl);
-                            await request(endpoint(ITEM_KEYS[key] || key, copy.id), {
-                                method: "PUT",
-                                body: JSON.stringify(apiPayload(module, copy))
-                            });
-                            writeLocal(email, data);
-                        }
-                    }
-
                     await request(endpoint("colaboradorMvp", copy.id), {
                         method: "POST",
-                        body: JSON.stringify({ mes: copy.mes })
+                        body: JSON.stringify({ mes_mvp: mesMvpNumero(copy.mes) })
                     });
                 }
             } catch (error) {

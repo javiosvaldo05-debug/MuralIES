@@ -1,11 +1,16 @@
 (function () {
 
+    let initialized = false;
+
     async function initFormularios() {
 
     if (!window.MuralStore.isAuthenticated()) {
         window.location.href = "../Admin/Admin.html";
         return;
     }
+
+    if (initialized) return;
+    initialized = true;
 
     const user = window.MuralStore.getUser() || "admin";
 
@@ -58,7 +63,7 @@
         }
     };
 
-    let data = await window.MuralStore.getAll();
+    let data = null;
     const editing = {};
     const defaults = {};
     const forms = Array.from(document.querySelectorAll("[data-form]"));
@@ -310,56 +315,65 @@
 
     forms.forEach(function (form) {
         const module = form.dataset.form;
+        let submitting = false;
 
         form.addEventListener("submit", async function (event) {
             event.preventDefault();
 
-            const record = {};
-            new FormData(form).forEach(function (value, key) {
-                record[key] = typeof value === "string" ? value.trim() : "";
-            });
+            if (submitting) return;
+            submitting = true;
 
-            if (module === "vip") {
-                const colaborador = data.cumpleanos.find(function (item) {
-                    return item.id && String(item.id) === String(record.persona);
-                });
-
-                if (!colaborador) {
-                    window.alert("Selecciona un colaborador registrado en cumpleaños.");
-                    return;
-                }
-
-                record.colaboradorId = colaborador.id;
-                record.persona = colaborador.nombre;
-                record.fechaNacimiento = colaborador.fecha;
-            }
-
-            if (module === "mensajes") {
-                record.diaDelAnio = diaDelAnio(record.fecha);
-
-                if (!record.diaDelAnio) {
-                    window.alert("Selecciona una fecha válida.");
-                    return;
-                }
-
-                const existing = data.mensajes.find(function (item) {
-                    return Number(item.diaDelAnio) === record.diaDelAnio && String(item.id) !== String(record.id);
-                });
-
-                if (existing) record.id = existing.id;
-            }
-
-            if (editing[module]) record.id = editing[module];
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
 
             try {
+                const record = {};
+                new FormData(form).forEach(function (value, key) {
+                    record[key] = typeof value === "string" ? value.trim() : "";
+                });
+
+                if (editing[module]) record.id = editing[module];
+
+                if (module === "vip") {
+                    const colaborador = data.cumpleanos.find(function (item) {
+                        return item.id && String(item.id) === String(record.persona);
+                    });
+
+                    if (!colaborador) {
+                        window.alert("Selecciona un colaborador registrado en cumpleaños.");
+                        return;
+                    }
+
+                    record.colaboradorId = colaborador.id;
+                    record.id = colaborador.id;
+                    record.persona = colaborador.nombre;
+                    record.fechaNacimiento = colaborador.fecha;
+                }
+
+                if (module === "mensajes") {
+                    record.diaDelAnio = diaDelAnio(record.fecha);
+
+                    if (!record.diaDelAnio) {
+                        window.alert("Selecciona una fecha válida.");
+                        return;
+                    }
+
+                    const existing = data.mensajes.find(function (item) {
+                        return Number(item.diaDelAnio) === record.diaDelAnio && String(item.id) !== String(record.id);
+                    });
+
+                    if (existing) record.id = existing.id;
+                }
+
                 await window.MuralStore.save(module, record);
+                resetForm(module, form);
+                await renderAll();
             } catch (error) {
                 window.alert("No se pudo guardar en el servidor: " + error.message);
-                return;
+            } finally {
+                submitting = false;
+                if (submitButton) submitButton.disabled = false;
             }
-
-            resetForm(module, form);
-            await renderAll();
         });
 
         form.addEventListener("reset", function (event) {
